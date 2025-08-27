@@ -6,7 +6,7 @@
 #include <array>
 #include <algorithm>
 
-static constexpr size_t ARRAY_SIZE = 500'000;
+static constexpr size_t ARRAY_SIZE = 120'000;
 
 void bubbleSort(std::array<uint32_t, ARRAY_SIZE> &list);
 
@@ -19,18 +19,17 @@ int main()
     std::uniform_int_distribution<uint32_t> dist(0, 1000000);
     
 
-    const size_t listSize = 10000;
-    for (size_t i = 0; i < listSize; ++i)
+    for (size_t i = 0; i < ARRAY_SIZE; ++i)
     {
         list->at(i) = dist(gen);
     }
 
     bubbleSort(*list);
-    // std::cout << "Head (10):\n";
-    // for (auto i = 0; i < 10; ++i)
-    // {
-    //     std::cout << std::format("{}\n", list->at(i));
-    // }
+    std::cout << "Head (30):\n";
+    for (auto i = 0; i < 30; ++i)
+    {
+        std::cout << std::format("{}\n", list->at(i));
+    }
 }
 
 
